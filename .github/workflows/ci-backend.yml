@@ -294,7 +294,7 @@ jobs:
           fail_below_min: true
 
       - name: Generate Coverage PR Comment
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         if: always() && github.event_name == 'pull_request'
         with:
           recreate: true
@@ -384,7 +384,7 @@ jobs:
 
       - name: Post Breaking Changes PR Comment
         if: steps.breaking-changes.outcome == 'failure'
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           recreate: true
           header: oasdiff-breaking-changes
@@ -397,7 +397,7 @@ jobs:
 
       - name: Clear Breaking Changes PR Comment
         if: steps.breaking-changes.outcome == 'success'
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           recreate: true
           header: oasdiff-breaking-changes
@@ -408,7 +408,7 @@ jobs:
 
       - name: Ensure Breaking Changes PR Comment State
         if: always() && (steps.breaking-changes.outcome == 'skipped' || steps.breaking-changes.outcome == 'cancelled')
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           recreate: true
           header: oasdiff-breaking-changes
